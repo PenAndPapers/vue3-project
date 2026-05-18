@@ -16,7 +16,7 @@
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
     "deploy:sync-branch": "git checkout dev && git fetch origin main:main && git pull origin dev && git merge main",
-    "deploy": "pnpm deploy:sync-branch && CURRENT_DATE=$(date +'%m_%d_%Y') && BRANCH_NAME=\"release_$CURRENT_DATE\" && git checkout -b $BRANCH_NAME && git push origin -u $BRANCH_NAME && git checkout main && git merge $BRANCH_NAME --ff-only && git push origin main && git checkout dev"
+    "deploy:release": "pnpm deploy:sync-branch && CURRENT_DATE=$(date +'%m_%d_%Y') && BRANCH_NAME=\"release_$CURRENT_DATE\" && git checkout -b $BRANCH_NAME && git push origin -u $BRANCH_NAME && git checkout main && git merge $BRANCH_NAME --ff-only && git push origin main && git checkout dev"
   },
   "dependencies": {
     "pinia": "^3.0.4",
